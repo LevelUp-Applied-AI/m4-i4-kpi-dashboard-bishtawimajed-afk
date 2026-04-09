@@ -60,7 +60,7 @@ def compute_kpis(data):
     # KPI 1: Total Revenue
     total_revenue = df["revenue"].sum()
 
-    # KPI 2: Total Revenue by City (✔️ Amman الأعلى)
+    # KPI 2: Total Revenue by City ( Amman الأعلى)
     revenue_by_city = df.groupby("city")["revenue"].sum().sort_values(ascending=False)
 
     # KPI 3: Monthly Revenue (Time-based)
@@ -80,7 +80,7 @@ def compute_kpis(data):
 
     return {
     "total_revenue": total_revenue,
-    "aov_by_city": aov_by_city,   # ✅ مهم
+    "aov_by_city": aov_by_city,   
     "monthly_revenue": monthly_revenue,
     "mom_growth": mom_growth,
     "revenue_by_category": revenue_by_category,
@@ -127,7 +127,7 @@ def run_statistical_tests(data_dict):
 # -------------------------------
 # 5. VISUALIZATION
 # -------------------------------
-def create_visuals(kpis):
+def create_visualizations(kpis):
     os.makedirs("output", exist_ok=True)
 
     sns.set_palette("colorblind")
@@ -135,7 +135,7 @@ def create_visuals(kpis):
 
     df = kpis["df"]
 
-    # 🔹 Multi-panel figure
+    #  Multi-panel figure
     fig, axes = plt.subplots(2, 1, figsize=(10, 8))
 
     kpis["monthly_revenue"].plot(ax=axes[0], marker="o")
@@ -160,7 +160,6 @@ def create_visuals(kpis):
     plt.savefig("output/02_category.png")
     plt.close()
 
-    # ✅ Revenue by City (Amman الأعلى)
     plt.figure()
     rev_city = kpis["revenue_by_city"]
 
@@ -209,13 +208,13 @@ def main():
     kpis = compute_kpis(data)
 
     stats_results = run_statistical_tests(data)
-    create_visuals(kpis)
+    create_visualizations(kpis)
 
     print("\nTotal Revenue:", round(kpis["total_revenue"], 2))
     print("Latest MoM Growth:", round(kpis["mom_growth"].iloc[-1], 2), "%")
     print("\nStatistical Results:", stats_results)
 
-    print("\nAll tasks completed successfully ✔️")
+    print("\nAll tasks completed successfully ")
 
 
 if __name__ == "__main__":
