@@ -75,7 +75,7 @@ def create_monitoring_dashboard():
 
     os.makedirs("output", exist_ok=True)
     fig.write_html("output/monitoring_gauge.html")
-    print("✅ 5-KPI Dashboard with Filters created in output/monitoring_gauge.html")
+    print(" 5-KPI Dashboard with Filters created in output/monitoring_gauge.html")
 
 if __name__ == "__main__":
     create_monitoring_dashboard()
